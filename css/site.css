@@ -376,12 +376,18 @@ html:not(.js) .axis-draw{stroke-dashoffset:0}
 .h-path:hover .h-path__go,.h-path:focus-visible .h-path__go{transform:rotate(-45deg);background:var(--accent);color:var(--accent-ink)}
 .h-path__go .icon{width:42%;height:42%}
 .h-proof{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--line-strong);border-bottom:1px solid var(--line-strong)}
-.h-proof div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px 0}
+.h-proof div{min-width:0;display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:18px clamp(12px,2vw,28px)}
 .h-proof div+div{padding-left:clamp(16px,3vw,44px);border-left:1px solid var(--line-strong)}
 .h-proof dt{font-size:.9rem;color:var(--ink-2)}
-.h-proof dd{margin:0;font-family:var(--font-display);font-size:clamp(2rem,1.3rem + 2vw,3.3rem);font-weight:300;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
+.h-proof dd{min-width:0;margin:0;text-align:end;font-family:var(--font-display);font-size:clamp(2rem,1.3rem + 2vw,3.3rem);font-weight:300;letter-spacing:-.045em;line-height:1;font-variant-numeric:tabular-nums}
 .h-proof sup{font-size:.5em;vertical-align:.7em;color:var(--accent)}
-@media (max-width:760px){.h-paths__head{grid-template-columns:1fr}.h-proof{grid-template-columns:1fr}.h-proof div+div{padding-left:0;border-left:0;border-top:1px solid var(--line-strong)}}
+@media (max-width:900px){
+  .h-paths__head{grid-template-columns:1fr}
+  .h-proof{grid-template-columns:1fr}
+  .h-proof div,.h-proof div+div{padding:16px 0;border-left:0}
+  .h-proof div+div{border-top:1px solid var(--line-strong)}
+  .h-proof dt{max-width:none}
+}
 
 /* ---------- Présentation ---------- */
 .h-about{padding-top:clamp(40px,5vw,72px)}

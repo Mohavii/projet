@@ -47,14 +47,15 @@
       <svg class="ayc-chat-icon-open" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
       <svg class="ayc-chat-icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
-    <div class="ayc-chat-panel" role="dialog" aria-label="Assistant AYC" aria-hidden="true" inert>
+    <div class="ayc-chat-panel" role="dialog" aria-modal="true" aria-labelledby="ayc-chat-title" aria-hidden="true" inert>
       <div class="ayc-chat-header">
-        <span class="ayc-chat-header-title">Assistant AYC</span>
+        <span class="ayc-chat-header-title" id="ayc-chat-title">Assistant AYC</span>
         <span class="ayc-chat-header-sub">Pose une question sur l'association</span>
       </div>
       <div class="ayc-chat-messages" aria-live="polite"></div>
       <form class="ayc-chat-form">
-        <input type="text" class="ayc-chat-input" placeholder="Écris ta question..." autocomplete="off" maxlength="2000">
+        <label class="ayc-chat-label" for="ayc-chat-input">Ta question</label>
+        <input id="ayc-chat-input" type="text" class="ayc-chat-input" placeholder="Écris ta question..." autocomplete="off" maxlength="2000">
         <button type="submit" class="ayc-chat-send" aria-label="Envoyer">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7z"/></svg>
         </button>
@@ -70,14 +71,21 @@
   const input = root.querySelector(".ayc-chat-input");
 
   let isOpen = false;
+  let lastFocus = null;
+
+  function focusables() {
+    return Array.from(panel.querySelectorAll('button:not([disabled]), input:not([disabled]), textarea:not([disabled]), select:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])'))
+      .filter(function (el) { return !el.hidden && el.offsetParent !== null; });
+  }
 
   function openPanel() {
+    lastFocus = document.activeElement;
     isOpen = true;
     root.classList.add("is-open");
     toggleBtn.setAttribute("aria-expanded", "true");
     panel.setAttribute("aria-hidden", "false");
     panel.inert = false;
-    input.focus();
+    window.setTimeout(function () { input.focus(); }, 0);
     if (messagesEl.children.length === 0) {
       renderMessage("model", "Bonjour ! Je suis l'assistant de l'Association YOUTH CLUBs. Pose-moi une question sur l'association, son fonctionnement, ou ses clubs.");
     }
@@ -88,9 +96,36 @@
     toggleBtn.setAttribute("aria-expanded", "false");
     panel.setAttribute("aria-hidden", "true");
     panel.inert = true;
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
+    lastFocus = null;
   }
   toggleBtn.addEventListener("click", function () {
     isOpen ? closePanel() : openPanel();
+  });
+
+  document.addEventListener("pointerdown", function (e) {
+    if (isOpen && !root.contains(e.target)) closePanel();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (!isOpen) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closePanel();
+      return;
+    }
+    if (e.key !== "Tab") return;
+    const items = focusables();
+    if (!items.length) return;
+    const first = items[0];
+    const last = items[items.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault();
+      last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault();
+      first.focus();
+    }
   });
 
   // Safety net: the system prompt asks Gemini for plain text, but models
