@@ -408,8 +408,8 @@ html:not(.js) .axis-draw{stroke-dashoffset:0}
 .chapter .label{margin-top:.5rem}
 .chapter h3{margin-top:1rem}
 .chapter p:last-child,.chapter>p:not(.chapter__year):not(.label){margin-top:.7rem;color:var(--ink-2)}
-.facts{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:24px clamp(20px,3vw,44px);margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line-strong)}
-.facts div{display:flex;flex-direction:column-reverse;gap:.2rem}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));justify-content:stretch;gap:24px clamp(20px,3vw,44px);margin-top:1.8rem;padding-top:1.4rem;border-top:1px solid var(--line-strong)}
+.facts div{min-width:0;display:flex;flex-direction:column-reverse;gap:.2rem;align-items:center;text-align:center}
 .facts dd{margin:0;font-family:var(--font-display);font-weight:300;font-size:clamp(2.3rem,1.6rem + 2.2vw,3.8rem);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .facts sup{font-size:.5em;vertical-align:.7em;color:var(--accent)}
 .facts dt{font-size:.9rem;color:var(--ink-2);max-width:11ch}
@@ -438,8 +438,17 @@ html:not(.js) .axis-draw{stroke-dashoffset:0}
   .story.has-3d .chapter p{font-size:.98rem;line-height:1.55}
   .story.has-3d .chapter .label{margin-top:.2rem}
   .story.has-3d .story__note{display:none}
-  .facts{gap:16px 20px;margin-top:1rem;padding-top:1rem}
-  .facts dd{font-size:1.9rem}
+  .facts{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:1rem;padding-top:1rem}
+  .facts dt{max-width:none;font-size:clamp(.68rem,2.5vw,.9rem);line-height:1.25}
+  .facts dd{font-size:clamp(2rem,7vw,3.2rem)}
+}
+
+@media (max-width:480px){
+  .facts{grid-template-columns:1fr;gap:0}
+  .facts div{flex-direction:row;align-items:baseline;justify-content:space-between;gap:16px;padding:10px 0;text-align:left}
+  .facts div+div{border-top:1px solid var(--line-strong)}
+  .facts dt{text-align:left}
+  .facts dd{font-size:2rem}
 }
 
 /* ---------- Axes : sélecteur ---------- */
