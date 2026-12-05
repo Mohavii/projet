@@ -46,10 +46,8 @@
 }
 
 *{ box-sizing:border-box; }
-/* scroll-behavior is set to smooth via JS override in smooth-scroll.js so we
-   can use a real cubic-bezier easing curve; scroll-padding-top stays here so
-   the offset is still available to that script. */
-html{ scroll-padding-top:116px; }
+/* Keep anchor navigation smooth on generated club and form pages. */
+html{ scroll-padding-top:116px; scroll-behavior:smooth; }
 section[id]{ scroll-margin-top:116px; }
 body{
   margin:0;
